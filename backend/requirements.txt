@@ -1,0 +1,11 @@
+alembic>=1.16,<2
+bcrypt>=5,<6
+fastapi>=0.128,<1
+httpx>=0.28,<1
+psycopg[binary]>=3.2,<4
+pydantic>=2.11,<3
+pyjwt>=2.10,<3
+python-dotenv>=1.1,<2
+sqlalchemy>=2.0.40,<3
+uvicorn>=0.38,<1
+vulture==2.16
