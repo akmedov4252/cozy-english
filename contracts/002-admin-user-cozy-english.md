@@ -1,5 +1,5 @@
 # Contract: Нақшҳо (Admin/User) ва услуби Cozy English
-Status: building
+Status: on-dev
 Base: c8aed5c97e
 Approved: 2026-12-29 by Mirmahmad Akhmedov
 Tracker: https://app.notion.com/p/445fa6a3f3808134a726fa46549d5dc7
