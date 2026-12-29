@@ -5,7 +5,11 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { currentUser, type User } from "./api";
 import Layout from "./components/Layout";
 import Admin from "./pages/Admin";
+import AdminGroups from "./pages/AdminGroups";
+import AdminLessons from "./pages/AdminLessons";
 import Home from "./pages/Home";
+import Leaderboard from "./pages/Leaderboard";
+import LessonDetail from "./pages/LessonDetail";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 
@@ -39,7 +43,11 @@ export default function App() {
         <Route path="/register" element={user ? toApp : <Register onSignedIn={setUser} />} />
         <Route path="/login" element={user ? toApp : <Login onSignedIn={setUser} />} />
         <Route path="/app" element={user ? <Home user={user} onSignedOut={() => setUser(null)} /> : toLogin} />
+        <Route path="/app/lessons/:id" element={user ? <LessonDetail /> : toLogin} />
+        <Route path="/app/leaderboard" element={user ? <Leaderboard user={user} /> : toLogin} />
         <Route path="/admin" element={user ? (user.role === "admin" ? <Admin /> : toApp) : toLogin} />
+        <Route path="/admin/groups" element={user ? (user.role === "admin" ? <AdminGroups /> : toApp) : toLogin} />
+        <Route path="/admin/lessons" element={user ? (user.role === "admin" ? <AdminLessons /> : toApp) : toLogin} />
       </Routes>
     </Layout>
   );

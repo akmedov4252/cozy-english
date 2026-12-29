@@ -5,18 +5,16 @@ from fastapi import APIRouter, Cookie, Depends, HTTPException, Response
 from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
-from sqlalchemy.orm import Session
 
 from app import ratelimit, security
 from app.config import cookie_secure
-from app.db import get_session
+from app.db import Db
 from app.models import User
 
 router = APIRouter(prefix="/api/auth")
 
 COOKIE = "session"
 EMAIL_RE = re.compile(r"[^@\s]+@[^@\s]+\.[^@\s]+")
-Db = Annotated[Session, Depends(get_session)]
 
 
 class Credentials(BaseModel):
@@ -100,6 +98,20 @@ def login(data: Credentials, response: Response, db: Db) -> UserOut:
 @router.post("/logout", status_code=204)
 def logout(response: Response) -> None:
     response.delete_cookie(COOKIE, httponly=True, secure=cookie_secure(), samesite="lax")
+
+
+def get_current_user(db: Db, session: Annotated[str | None, Cookie()] = None) -> User:
+    user_id = security.read_token(session) if session else None
+    user = db.get(User, user_id) if user_id else None
+    if not user:
+        raise HTTPException(401, "not_signed_in")
+    return user
+
+
+def require_admin(user: Annotated[User, Depends(get_current_user)]) -> User:
+    if user.role != "admin":
+        raise HTTPException(403, "forbidden")
+    return user
 
 
 @router.get("/me")

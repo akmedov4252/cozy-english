@@ -17,9 +17,17 @@ export default function Layout({ children, user }: { children: ReactNode; user?:
         <span className="font-heading text-lg font-bold text-cozy-primary">cozy english</span>
         <nav className="flex items-center gap-3">
           {user?.role === "admin" && (
-            <Link to="/admin" className="text-sm font-medium text-cozy-primary underline">
-              {t("admin")}
-            </Link>
+            <>
+              <Link to="/admin" className="text-sm font-medium text-cozy-primary underline">
+                {t("admin")}
+              </Link>
+              <Link to="/admin/groups" className="text-sm font-medium text-cozy-primary underline">
+                {t("groupsTitle")}
+              </Link>
+              <Link to="/admin/lessons" className="text-sm font-medium text-cozy-primary underline">
+                {t("lessonsTitle")}
+              </Link>
+            </>
           )}
           <div role="group" aria-label={t("language")} className="flex gap-1">
             {LANGUAGES.map(({ code, label }) => (
