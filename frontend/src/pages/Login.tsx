@@ -18,7 +18,7 @@ export default function Login({ onSignedIn }: { onSignedIn: (user: User) => void
       />
       <p className="mt-4 text-center text-sm">
         {t("noAccount")}{" "}
-        <Link to="/register" className="font-medium text-amber-800 underline">
+        <Link to="/register" className="font-medium text-cozy-primary underline">
           {t("register")}
         </Link>
       </p>

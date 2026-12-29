@@ -14,6 +14,9 @@ const tg = {
   welcome: "Хуш омадед, {{name}}!",
   language: "Забон",
   loading: "Боргирӣ…",
+  admin: "Admin",
+  adminTitle: "Бахши admin",
+  adminPlaceholder: "Идоракунии сатҳ, дарс ва дигар мундариҷа дар piece-и оянда илова мешавад.",
   error: {
     email_taken: "Ин email банд аст.",
     invalid_credentials: "Email ё парол нодуруст аст.",
@@ -36,6 +39,9 @@ const ru: typeof tg = {
   welcome: "Добро пожаловать, {{name}}!",
   language: "Язык",
   loading: "Загрузка…",
+  admin: "Admin",
+  adminTitle: "Раздел admin",
+  adminPlaceholder: "Управление уровнями, уроками и остальным контентом появится в следующей части.",
   error: {
     email_taken: "Этот email уже занят.",
     invalid_credentials: "Неверный email или пароль.",

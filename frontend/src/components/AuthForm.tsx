@@ -31,16 +31,16 @@ export default function AuthForm({ title, fields, onSubmit }: Props) {
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-4">
-      <h1 className="text-2xl font-semibold">{title}</h1>
+      <h1 className="font-heading text-2xl font-semibold">{title}</h1>
       {fields.map(({ label, hint, ...input }) => (
         <label key={input.name} className="flex flex-col gap-1 text-sm font-medium">
           {label}
           <input
             {...input}
             required
-            className="rounded-lg border border-stone-300 px-3 py-2 text-base font-normal focus:border-amber-700 focus:outline-none"
+            className="rounded-lg border border-stone-300 px-3 py-2 text-base font-normal focus:border-cozy-primary focus:outline-none"
           />
-          {hint && <span className="font-normal text-stone-500">{hint}</span>}
+          {hint && <span className="font-normal text-cozy-text/70">{hint}</span>}
         </label>
       ))}
       {error && (
@@ -48,7 +48,7 @@ export default function AuthForm({ title, fields, onSubmit }: Props) {
           {t(`error.${error}`)}
         </p>
       )}
-      <button disabled={busy} className="rounded-lg bg-amber-800 px-4 py-2 font-medium text-white disabled:opacity-50">
+      <button disabled={busy} className="rounded-full bg-cozy-primary px-4 py-2 font-medium text-white disabled:opacity-50">
         {title}
       </button>
     </form>

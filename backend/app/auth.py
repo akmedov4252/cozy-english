@@ -55,6 +55,7 @@ class Registration(Credentials):
 class UserOut(BaseModel):
     name: str
     email: str
+    role: str
 
 
 def start_session(response: Response, user: User) -> UserOut:
@@ -66,12 +67,12 @@ def start_session(response: Response, user: User) -> UserOut:
         secure=cookie_secure(),
         samesite="lax",
     )
-    return UserOut(name=user.name, email=user.email)
+    return UserOut(name=user.name, email=user.email, role=user.role)
 
 
 @router.post("/register", status_code=201)
 def register(data: Registration, response: Response, db: Db) -> UserOut:
-    user = User(name=data.name, email=data.email, password_hash=security.hash_password(data.password))
+    user = User(name=data.name, email=data.email, password_hash=security.hash_password(data.password), role="student")
     db.add(user)
     try:
         db.commit()
@@ -107,4 +108,4 @@ def me(db: Db, session: Annotated[str | None, Cookie()] = None) -> UserOut:
     user = db.get(User, user_id) if user_id else None
     if not user:
         raise HTTPException(401, "not_signed_in")
-    return UserOut(name=user.name, email=user.email)
+    return UserOut(name=user.name, email=user.email, role=user.role)

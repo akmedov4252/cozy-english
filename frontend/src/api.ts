@@ -1,4 +1,4 @@
-export type User = { name: string; email: string };
+export type User = { name: string; email: string; role: "student" | "admin" };
 
 const ERROR_CODES = ["email_taken", "invalid_credentials", "too_many_attempts", "invalid_input"] as const;
 export type ErrorCode = (typeof ERROR_CODES)[number] | "unknown";

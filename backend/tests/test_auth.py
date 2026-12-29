@@ -45,7 +45,10 @@ class AuthTest(unittest.TestCase):
         response = self.register()
         self.assertEqual(response.status_code, 201)
         self.assertIn("HttpOnly", response.headers["set-cookie"])
-        self.assertEqual(self.client.get("/api/auth/me").json(), {"name": "Test User", "email": "test@example.com"})
+        self.assertEqual(
+            self.client.get("/api/auth/me").json(),
+            {"name": "Test User", "email": "test@example.com", "role": "student"},
+        )
 
     def test_taken_email_in_any_case_is_refused(self) -> None:
         self.register()

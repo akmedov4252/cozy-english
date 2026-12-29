@@ -4,6 +4,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 
 import { currentUser, type User } from "./api";
 import Layout from "./components/Layout";
+import Admin from "./pages/Admin";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
@@ -32,12 +33,13 @@ export default function App() {
   const toLogin = <Navigate to="/login" replace />;
 
   return (
-    <Layout>
+    <Layout user={user}>
       <Routes>
         <Route index element={user ? toApp : toLogin} />
         <Route path="/register" element={user ? toApp : <Register onSignedIn={setUser} />} />
         <Route path="/login" element={user ? toApp : <Login onSignedIn={setUser} />} />
         <Route path="/app" element={user ? <Home user={user} onSignedOut={() => setUser(null)} /> : toLogin} />
+        <Route path="/admin" element={user ? (user.role === "admin" ? <Admin /> : toApp) : toLogin} />
       </Routes>
     </Layout>
   );

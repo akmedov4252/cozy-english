@@ -22,4 +22,4 @@ Ship's rules come from the mg-ship-kit plugin at session start, not from this fi
 
 ## Rules the code can't show
 - UI and learning content serve Tajik and Russian speakers.
-- Don't bump `knip` past 6.5x (or its `oxc-parser` past ~0.160.x) on Windows: newer oxc-parser crashes with "Array buffer allocation failed" during the CTO leftovers check. Pinned in frontend/package.json.
+- This machine has ~3.8 GB RAM. knip's default TS parser (oxc-parser) asks for a ~2 GiB raw-transfer buffer per file, which fails here under normal memory pressure — not a version bug (every knip 6.x version does this). Fixed for good via frontend/bin/knip-safe.mjs + ship.json's `tools.knip`, which sets `KNIP_DISABLE_RAW_TRANSFER=1` before running knip. Don't point `tools.knip` back at `knip/bin/knip.js` directly, and don't remove `frontend/knip.json`'s ignore for that wrapper file.

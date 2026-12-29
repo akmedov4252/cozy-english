@@ -27,7 +27,7 @@ export default function Register({ onSignedIn }: { onSignedIn: (user: User) => v
       />
       <p className="mt-4 text-center text-sm">
         {t("haveAccount")}{" "}
-        <Link to="/login" className="font-medium text-amber-800 underline">
+        <Link to="/login" className="font-medium text-cozy-primary underline">
           {t("login")}
         </Link>
       </p>
