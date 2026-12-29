@@ -67,6 +67,5 @@
   "tools": {
     "knip": "node bin/knip-safe.mjs"
   },
-  "vulture_ignore_names": "upgrade,downgrade,revision,down_revision,branch_labels,depends_on,lifespan,model_config,Config,orm_mode,from_attributes,json_schema_extra,__tablename__,__table_args__,cls,created_at,admin,student_name,lessons_viewed",
-  "ci_since": "db3d865c8cbf938248b5e3178390145dabd3119d"
+  "vulture_ignore_names": "upgrade,downgrade,revision,down_revision,branch_labels,depends_on,lifespan,model_config,Config,orm_mode,from_attributes,json_schema_extra,__tablename__,__table_args__,cls,created_at,admin,student_name,lessons_viewed"
 }
