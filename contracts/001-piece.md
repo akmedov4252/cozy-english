@@ -1,5 +1,5 @@
 # Contract: Сабти ном ва вуруд
-Status: building
+Status: on-dev
 Base: 5456dbf3aa
 Approved: 2026-12-29 by Mirmahmad Akhmedov
 Tracker: https://app.notion.com/p/445fa6a3f38081f7af22c2aba241b03b
