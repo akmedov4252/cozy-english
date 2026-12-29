@@ -22,3 +22,4 @@ Ship's rules come from the mg-ship-kit plugin at session start, not from this fi
 
 ## Rules the code can't show
 - UI and learning content serve Tajik and Russian speakers.
+- Don't bump `knip` past 6.5x (or its `oxc-parser` past ~0.160.x) on Windows: newer oxc-parser crashes with "Array buffer allocation failed" during the CTO leftovers check. Pinned in frontend/package.json.
