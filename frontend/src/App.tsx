@@ -7,9 +7,11 @@ import Layout from "./components/Layout";
 import Admin from "./pages/Admin";
 import AdminGroups from "./pages/AdminGroups";
 import AdminLessons from "./pages/AdminLessons";
+import Assistant from "./pages/Assistant";
 import Home from "./pages/Home";
 import Leaderboard from "./pages/Leaderboard";
 import LessonDetail from "./pages/LessonDetail";
+import LevelTest from "./pages/LevelTest";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 
@@ -45,6 +47,8 @@ export default function App() {
         <Route path="/app" element={user ? <Home user={user} onSignedOut={() => setUser(null)} /> : toLogin} />
         <Route path="/app/lessons/:id" element={user ? <LessonDetail /> : toLogin} />
         <Route path="/app/leaderboard" element={user ? <Leaderboard user={user} /> : toLogin} />
+        <Route path="/app/assistant" element={user ? <Assistant /> : toLogin} />
+        <Route path="/app/level-test" element={user ? <LevelTest /> : toLogin} />
         <Route path="/admin" element={user ? (user.role === "admin" ? <Admin /> : toApp) : toLogin} />
         <Route path="/admin/groups" element={user ? (user.role === "admin" ? <AdminGroups /> : toApp) : toLogin} />
         <Route path="/admin/lessons" element={user ? (user.role === "admin" ? <AdminLessons /> : toApp) : toLogin} />

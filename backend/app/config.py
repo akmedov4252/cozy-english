@@ -25,3 +25,8 @@ def jwt_secret() -> str:
 
 def cookie_secure() -> bool:
     return os.environ.get("COOKIE_SECURE", "true").lower() != "false"
+
+
+def ai_api_key() -> str | None:
+    """None when the AI assistant isn't set up yet; callers must treat that as ai_unavailable, not an error."""
+    return os.environ.get("AI_API_KEY") or None

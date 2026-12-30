@@ -68,6 +68,17 @@ export default function Home({ user, onSignedOut }: { user: User; onSignedOut: (
         {t("leaderboardTitle")}
       </Link>
 
+      {user.role === "student" && (
+        <div className="flex gap-4">
+          <Link to="/app/assistant" className="text-sm font-medium text-cozy-primary underline">
+            {t("assistantTitle")}
+          </Link>
+          <Link to="/app/level-test" className="text-sm font-medium text-cozy-primary underline">
+            {t("levelTestTitle")}
+          </Link>
+        </div>
+      )}
+
       <button type="button" onClick={signOut} className="rounded-full border border-cozy-primary px-4 py-2 text-cozy-primary">
         {t("logout")}
       </button>

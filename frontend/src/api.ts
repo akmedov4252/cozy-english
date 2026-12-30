@@ -37,6 +37,17 @@ export type Stats = {
 
 export type LeaderboardEntry = { name: string; lessons_viewed: number };
 
+export type AssistantReply = { reply: string };
+
+export type LevelTestQuestion = { id: string; prompt: string; choices: string[] };
+export type LevelTestStart = { test_id: string; questions: LevelTestQuestion[] };
+export type LevelTestAnswer = { id: string; choice: number };
+export type LevelTestResult = { level: string };
+
+export type LessonDraft = { kind: "lesson"; vocabulary: string; comment: string };
+export type GroupDraftSuggestion = { name: string; student_ids: number[] };
+export type GroupsDraft = { kind: "groups"; groups: GroupDraftSuggestion[] };
+
 const ERROR_CODES = [
   "email_taken",
   "invalid_credentials",
@@ -47,6 +58,8 @@ const ERROR_CODES = [
   "group_not_found",
   "student_not_found",
   "lesson_not_found",
+  "ai_unavailable",
+  "ai_limit_reached",
 ] as const;
 export type ErrorCode = (typeof ERROR_CODES)[number] | "unknown";
 
@@ -123,4 +136,24 @@ export async function fetchStats(): Promise<Stats> {
 
 export async function fetchLeaderboard(): Promise<LeaderboardEntry[]> {
   return dataFrom(await call("leaderboard"));
+}
+
+export async function askAssistant(message: string): Promise<AssistantReply> {
+  return dataFrom(await call("ai/assistant", { message }));
+}
+
+export async function startLevelTest(language: "tg" | "ru"): Promise<LevelTestStart> {
+  return dataFrom(await call("ai/level-test", { language }));
+}
+
+export async function submitLevelTest(testId: string, answers: LevelTestAnswer[]): Promise<LevelTestResult> {
+  return dataFrom(await call("ai/level-test/submit", { test_id: testId, answers }));
+}
+
+export async function draftLesson(prompt: string): Promise<LessonDraft> {
+  return dataFrom(await call("ai/admin-draft", { kind: "lesson", prompt }));
+}
+
+export async function draftGroups(): Promise<GroupsDraft> {
+  return dataFrom(await call("ai/admin-draft", { kind: "groups" }));
 }

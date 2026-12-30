@@ -4,12 +4,14 @@ import { useTranslation } from "react-i18next";
 import {
   ApiError,
   createLesson,
+  draftLesson,
   fetchGroups,
   fetchLessons,
   patchLesson,
   type ErrorCode,
   type Group,
   type Lesson,
+  type LessonDraft,
 } from "../api";
 
 const EMPTY = {
@@ -30,6 +32,9 @@ export default function AdminLessons() {
   const [liveAt, setLiveAt] = useState<Record<number, string>>({});
   const [error, setError] = useState<ErrorCode | null>(null);
   const [busy, setBusy] = useState(false);
+  const [draft, setDraft] = useState<LessonDraft | null>(null);
+  const [aiBusy, setAiBusy] = useState(false);
+  const [aiDisabled, setAiDisabled] = useState(false);
 
   function load() {
     fetchGroups().then((page) => setGroups(page.groups));
@@ -57,6 +62,26 @@ export default function AdminLessons() {
     } finally {
       setBusy(false);
     }
+  }
+
+  async function askAiForLesson() {
+    setError(null);
+    setAiBusy(true);
+    try {
+      setDraft(await draftLesson(`Level ${form.level || "A1"}, language ${form.language}.`));
+    } catch (caught) {
+      const code = caught instanceof ApiError ? caught.code : "unknown";
+      if (code === "ai_unavailable" || code === "ai_limit_reached") setAiDisabled(true);
+      setError(code);
+    } finally {
+      setAiBusy(false);
+    }
+  }
+
+  function useDraft() {
+    if (!draft) return;
+    setForm({ ...form, vocabulary: draft.vocabulary, comment: draft.comment });
+    setDraft(null);
   }
 
   async function saveLiveAt(lessonId: number) {
@@ -143,6 +168,38 @@ export default function AdminLessons() {
             className="rounded-lg border border-stone-300 px-3 py-2 text-base font-normal focus:border-cozy-primary focus:outline-none"
           />
         </label>
+        {!aiDisabled && (
+          <button
+            type="button"
+            onClick={askAiForLesson}
+            disabled={aiBusy}
+            className="self-start rounded-full border border-cozy-primary px-4 py-2 text-sm text-cozy-primary disabled:opacity-50"
+          >
+            {aiBusy ? (
+              <span className="inline-block size-4 animate-spin rounded-full border-2 border-cozy-primary/30 border-t-cozy-primary" />
+            ) : (
+              t("aiHelp")
+            )}
+          </button>
+        )}
+        {aiDisabled && <p className="text-sm text-cozy-text/70">{t("aiHelpUnavailable")}</p>}
+
+        {draft && (
+          <div className="flex flex-col gap-2 rounded-xl border border-cozy-primary/40 bg-cozy-card p-3 text-sm transition-opacity duration-150">
+            <p className="font-medium">{t("aiDraftLesson")}</p>
+            <p className="whitespace-pre-wrap">{draft.vocabulary}</p>
+            <p className="whitespace-pre-wrap">{draft.comment}</p>
+            <div className="flex gap-3">
+              <button type="button" onClick={useDraft} className="rounded-full bg-cozy-primary px-3 py-1 text-xs font-medium text-white">
+                {t("useDraft")}
+              </button>
+              <button type="button" onClick={() => setDraft(null)} className="text-xs text-cozy-text/70 underline">
+                {t("dismiss")}
+              </button>
+            </div>
+          </div>
+        )}
+
         <label className="flex flex-col gap-1 text-sm font-medium">
           {t("vocabulary")}
           <textarea

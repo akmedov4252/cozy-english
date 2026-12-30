@@ -1,7 +1,16 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 
-import { ApiError, createGroup, fetchGroups, patchGroup, type ErrorCode, type GroupsPage } from "../api";
+import {
+  ApiError,
+  createGroup,
+  draftGroups,
+  fetchGroups,
+  patchGroup,
+  type ErrorCode,
+  type GroupDraftSuggestion,
+  type GroupsPage,
+} from "../api";
 
 export default function AdminGroups() {
   const { t } = useTranslation();
@@ -10,6 +19,9 @@ export default function AdminGroups() {
   const [name, setName] = useState("");
   const [picked, setPicked] = useState<Set<number>>(new Set());
   const [busy, setBusy] = useState(false);
+  const [groupDraft, setGroupDraft] = useState<GroupDraftSuggestion[] | null>(null);
+  const [aiBusy, setAiBusy] = useState(false);
+  const [aiDisabled, setAiDisabled] = useState(false);
 
   function load() {
     fetchGroups()
@@ -58,6 +70,32 @@ export default function AdminGroups() {
     }
   }
 
+  async function askAiForGroups() {
+    setError(null);
+    setAiBusy(true);
+    try {
+      const draft = await draftGroups();
+      setGroupDraft(draft.groups);
+    } catch (caught) {
+      const code = caught instanceof ApiError ? caught.code : "unknown";
+      if (code === "ai_unavailable" || code === "ai_limit_reached") setAiDisabled(true);
+      setError(code);
+    } finally {
+      setAiBusy(false);
+    }
+  }
+
+  async function useSuggestion(suggestion: GroupDraftSuggestion) {
+    setError(null);
+    try {
+      await createGroup(suggestion.name, suggestion.student_ids);
+      setGroupDraft((prev) => (prev ? prev.filter((g) => g !== suggestion) : prev));
+      load();
+    } catch (caught) {
+      setError(caught instanceof ApiError ? caught.code : "unknown");
+    }
+  }
+
   if (!page) return <p role="status">{t("loading")}</p>;
 
   return (
@@ -67,6 +105,45 @@ export default function AdminGroups() {
         <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
           {t(`error.${error}`)}
         </p>
+      )}
+
+      {!aiDisabled && (
+        <button
+          type="button"
+          onClick={askAiForGroups}
+          disabled={aiBusy || unassigned().length === 0}
+          className="self-start rounded-full border border-cozy-primary px-4 py-2 text-sm text-cozy-primary disabled:opacity-50"
+        >
+          {aiBusy ? (
+            <span className="inline-block size-4 animate-spin rounded-full border-2 border-cozy-primary/30 border-t-cozy-primary" />
+          ) : (
+            t("aiHelp")
+          )}
+        </button>
+      )}
+      {aiDisabled && <p className="text-sm text-cozy-text/70">{t("aiHelpUnavailable")}</p>}
+
+      {groupDraft && groupDraft.length > 0 && (
+        <div className="flex flex-col gap-3 rounded-xl border border-cozy-primary/40 bg-cozy-card p-4 transition-opacity duration-150">
+          <p className="text-sm font-medium">{t("aiDraftGroups")}</p>
+          {groupDraft.map((g, i) => (
+            <div key={i} className="flex items-center justify-between gap-3 rounded-lg bg-white/60 px-3 py-2 text-sm">
+              <span>
+                {g.name}: {g.student_ids.map((id) => page.students.find((s) => s.id === id)?.name ?? `#${id}`).join(", ")}
+              </span>
+              <button
+                type="button"
+                onClick={() => useSuggestion(g)}
+                className="rounded-full bg-cozy-primary px-3 py-1 text-xs font-medium text-white"
+              >
+                {t("useDraft")}
+              </button>
+            </div>
+          ))}
+          <button type="button" onClick={() => setGroupDraft(null)} className="self-start text-xs text-cozy-text/70 underline">
+            {t("dismiss")}
+          </button>
+        </div>
       )}
 
       <form onSubmit={submitNewGroup} className="flex flex-col gap-3 rounded-xl border border-stone-300 p-4">
