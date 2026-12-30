@@ -1,5 +1,5 @@
 # Contract: Мавод, гурӯҳҳо, рейтинг ва саҳифаи student (Cozy English)
-Status: building
+Status: on-dev
 Base: 473f3114cd
 Approved: 2026-12-29 by Mirmahmad Akhmedov
 Tracker: https://app.notion.com/p/445fa6a3f380810b89f4d852defff918
