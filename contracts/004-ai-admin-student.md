@@ -1,5 +1,5 @@
 # Contract: AI-и ихтиёрӣ — асистенти admin ва student
-Status: building
+Status: on-dev
 Base: 4870fcebfe
 Approved: 2026-12-29 by Mirmahmad Akhmedov
 Tracker: https://app.notion.com/p/445fa6a3f38081fba0e1cec27c687367
